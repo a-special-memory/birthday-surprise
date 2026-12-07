@@ -7,241 +7,753 @@
 <title>Happy Birthday Nishi ❤️</title>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
-body {
+
+html, body {
     margin: 0;
+    min-height: 100%;
+}
+
+body {
     font-family: Georgia, serif;
-    background: radial-gradient(ellipse at 15% 20%, #80132e88, transparent 45%),
-    radial-gradient(ellipse at 85% 80%, #a0183855, transparent 45%),
-    linear-gradient(135deg, #100005, #400b19, #190008);
-    color: white;
+    background: #190008;
+    color: #fff5e6;
     text-align: center;
-    min-height: 100vh;
     overflow-x: hidden;
 }
-.container {
+
+/* ROYAL ROMANCE BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(
+            rgba(25, 0, 10, 0.40),
+            rgba(25, 0, 10, 0.40)
+        ),
+        url("background.png.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+}
+
+/* SCREEN DESIGN */
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 40px 20px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
     position: relative;
     z-index: 2;
-    max-width: 700px;
-    margin: auto;
-    padding: 70px 20px;
 }
+
+.screen.active {
+    display: flex;
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* GOLDEN TEXT */
+
 h1 {
-    font-size: clamp(40px, 9vw, 75px);
-    color: #ffdb9c;
-    text-shadow: 0 0 25px #ff679c;
+    font-size: clamp(42px, 8vw, 85px);
+    margin: 15px 0;
+    color: #ffdf9c;
+    text-shadow:
+        0 0 10px #8b1538,
+        0 0 25px #ffb84d,
+        0 3px 8px #000;
 }
+
+h2 {
+    font-size: clamp(28px, 5vw, 42px);
+    color: #ffdf9c;
+    text-shadow: 0 2px 8px #000;
+}
+
 p {
-    font-size: 19px;
+    font-size: clamp(17px, 3vw, 21px);
     line-height: 1.8;
+    text-shadow: 0 2px 5px #000;
 }
+
 .date {
-    letter-spacing: 4px;
-    color: #ffd4e5;
+    color: #ffdf9c;
+    letter-spacing: 5px;
+    font-size: 15px;
+    text-shadow: 0 2px 6px #000;
 }
+
+/* PREMIUM GLASS CARDS */
+
+.card {
+    width: 100%;
+    max-width: 650px;
+    padding: 30px 25px;
+    border-radius: 25px;
+    background: rgba(40, 0, 15, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 215, 140, 0.5);
+    box-shadow:
+        0 0 35px rgba(255, 50, 100, 0.20),
+        0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* WELCOME SCREEN */
+
+.welcome {
+    max-width: 750px;
+    padding: 25px;
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+/* GOLDEN BUTTONS */
+
 button {
-    padding: 15px 28px;
-    border: none;
-    border-radius: 30px;
-    background: linear-gradient(45deg, #ff6699, #ffd28a);
-    color: #391329;
+    padding: 15px 30px;
+    margin: 12px 5px;
+    border: 1px solid #ffe1a6;
+    border-radius: 50px;
+    background: linear-gradient(
+        135deg,
+        #fff0bd,
+        #d4a04e,
+        #ffe2a3
+    );
+    color: #450c20;
+    font-family: Georgia, serif;
     font-size: 17px;
     font-weight: bold;
     cursor: pointer;
-    margin: 15px;
-    box-shadow: 0 0 25px #ff669955;
+    box-shadow: 0 0 20px #ffd70044;
+    transition: 0.3s;
 }
+
 button:hover {
-    transform: scale(1.05);
+    transform: scale(1.06);
+    box-shadow: 0 0 30px #ffd70088;
 }
-.card {
-    background: #ffffff15;
-    border: 1px solid #ffffff35;
-    border-radius: 25px;
-    padding: 30px 20px;
-    margin-top: 30px;
+
+button:active {
+    transform: scale(0.96);
 }
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -60px;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatHeart 9s linear forwards;
+    filter: drop-shadow(0 0 6px #ff1744);
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.85;
+    }
+    100% {
+        transform: translateY(-120vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* FALLING ROSE PETALS */
+
+.petal {
+    position: fixed;
+    top: -40px;
+    width: 15px;
+    height: 22px;
+    background: linear-gradient(
+        135deg, #ff3459, #79001c
+    );
+    border-radius: 80% 15% 70% 30%;
+    pointer-events: none;
+    z-index: 1;
+    animation: fallPetal 10s linear forwards;
+}
+
+@keyframes fallPetal {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.9;
+    }
+    to {
+        transform: translate(100px, 110vh)
+                   rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* GOLDEN SPARKLES */
+
+.sparkle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffe4a0;
+    box-shadow: 0 0 12px 3px #ffd700;
+    pointer-events: none;
+    z-index: 1;
+    animation: sparkleGlow 3s ease forwards;
+}
+
+@keyframes sparkleGlow {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* BIRTHDAY CAKE */
+
+.cake {
+    font-size: 110px;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+/* SURPRISE GIFT */
+
+.gift {
+    font-size: 110px;
+    cursor: pointer;
+    animation: giftShake 2s infinite;
+}
+
+@keyframes giftShake {
+    0%, 100% {
+        transform: rotate(0);
+    }
+    25% {
+        transform: rotate(-8deg);
+    }
+    75% {
+        transform: rotate(8deg);
+    }
+}
+
 .hidden {
     display: none;
 }
-.cake {
-    font-size: 100px;
-    cursor: pointer;
-}
-.heart {
-    position: fixed;
-    bottom: -50px;
-    pointer-events: none;
-    animation: floatUp 7s linear forwards;
-}
-@keyframes floatUp {
-    to {
-        transform: translateY(-120vh) rotate(360deg);
-        opacity: 0;
-    }
-}
+
+/* CONFETTI */
+
 .confetti {
     position: fixed;
     top: -20px;
-    width: 10px;
+    width: 9px;
     height: 15px;
-    z-index: 10;
     pointer-events: none;
-    animation: fall 3s linear forwards;
+    z-index: 20;
+    animation: confettiFall 4s linear forwards;
 }
-@keyframes fall {
+
+@keyframes confettiFall {
     to {
-        transform: translateY(110vh) rotate(720deg);
+        transform: translateY(115vh)
+                   rotate(900deg);
         opacity: 0;
     }
 }
+
+/* PAGE INDICATOR */
+
+.page-number {
+    color: #ffdf9c;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 20px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+    body::before {
+        background-position: 52% center;
+    }
+
+    .screen {
+        padding: 25px 15px;
+    }
+
+    .welcome {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .card {
+        padding: 25px 18px;
+    }
+
+    .date {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    button {
+        font-size: 15px;
+        padding: 14px 23px;
+    }
+
+    .cake, .gift {
+        font-size: 90px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01s !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- PAGE 1: WELCOME -->
 
-    <div class="date">31 DECEMBER 2026</div>
+<section class="screen active" id="page1">
 
-    <h1>Happy Birthday<br>Nishi ❤️</h1>
+    <div class="welcome">
 
-    <p>
-        Some people make the world a little more beautiful
-        just by being in it. You are one of them.
-    </p>
-
-    <p>Today is all about you! ✨</p>
-
-    <button onclick="openSurprise()">
-        Open Your Surprise 🎁
-    </button>
-
-    <div id="surprise" class="hidden">
-
-        <div class="card">
-            <h2>Make a Birthday Wish</h2>
-
-            <div class="cake" id="cake"
-                 onclick="blowCandles()">🎂</div>
-
-            <p id="cakeMessage">
-                Close your eyes, make a wish
-                and tap the cake!
-            </p>
+        <div class="date">
+            ✦ 31 DECEMBER 2026 ✦
         </div>
 
-        <div class="card">
-            <h2>A Special Gift For You</h2>
+        <h1>
+            Happy Birthday<br>
+            Nishi ❤️
+        </h1>
 
-            <button onclick="openGift()">
-                🎁 Unwrap Your Gift
-            </button>
+        <p>
+            Some people make the world a little
+            more beautiful just by being in it.
+            You are one of them.
+        </p>
 
-            <div id="gift" class="hidden">
-                <h2>💖 You Are Special 💖</h2>
-                <p>
-                    May your life always be filled with
-                    happiness, beautiful memories,
-                    endless smiles and everything
-                    your heart desires.
-                </p>
-            </div>
-        </div>
+        <p>
+            Today is all about you. 🌹
+        </p>
 
-        <div class="card">
-            <h2>A Little Letter For You 💌</h2>
+        <button onclick="showPage(2)">
+            Open Your Surprise ✨
+        </button>
 
-            <p>Dear Nishi,</p>
-
-            <p>
-                On your special day, I just want to remind
-                you how wonderful and special you are.
-            </p>
-
-            <p>
-                I hope this birthday brings you countless
-                reasons to smile, beautiful new beginnings
-                and unforgettable moments.
-            </p>
-
-            <p>
-                May every dream you have come true,
-                and may happiness always find its way
-                to you.
-            </p>
-
-            <h2>Happy Birthday Once Again! ❤️</h2>
-
-            <p>With warm wishes,<br>Ajeet</p>
-        </div>
+        <div class="page-number">01 / 05</div>
 
     </div>
 
-</div>
+</section>
+
+
+<!-- PAGE 2: SPECIAL MESSAGE -->
+
+<section class="screen" id="page2">
+
+    <div class="card">
+
+        <div style="font-size:65px">🌹</div>
+
+        <h2>For Someone Special</h2>
+
+        <p>
+            Dear Nishi,
+        </p>
+
+        <p>
+            Today is not just another day.
+            It is a celebration of someone
+            truly wonderful.
+        </p>
+
+        <p>
+            May your smile never fade,
+            your dreams never stop growing,
+            and your heart always be filled
+            with happiness.
+        </p>
+
+        <p>
+            You deserve all the beautiful
+            things life has to offer. ❤️
+        </p>
+
+        <button onclick="showPage(1)">
+            ← Back
+        </button>
+
+        <button onclick="showPage(3)">
+            Next Surprise →
+        </button>
+
+        <div class="page-number">02 / 05</div>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 3: BIRTHDAY CAKE -->
+
+<section class="screen" id="page3">
+
+    <div class="card">
+
+        <h2>Make A Birthday Wish</h2>
+
+        <button class="cake" id="cake"
+                onclick="cutCake()"
+                aria-label="Cut birthday cake"
+                style="background:none;border:0;box-shadow:none">
+            🎂
+        </button>
+
+        <p id="cakeMessage">
+            Close your eyes, make a beautiful
+            wish and tap the cake.
+        </p>
+
+        <button onclick="showPage(2)">
+            ← Back
+        </button>
+
+        <button onclick="showPage(4)">
+            Next Surprise →
+        </button>
+
+        <div class="page-number">03 / 05</div>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 4: SECRET GIFT -->
+
+<section class="screen" id="page4">
+
+    <div class="card">
+
+        <h2>A Little Gift For You</h2>
+
+        <button class="gift"
+                id="giftBox"
+                onclick="openGift()"
+                aria-label="Open gift"
+                style="background:none;border:0;box-shadow:none">
+            🎁
+        </button>
+
+        <p id="giftInstruction">
+            Tap the gift to reveal your surprise.
+        </p>
+
+        <div id="giftMessage" class="hidden">
+
+            <h2>❤️ You Are Special ❤️</h2>
+
+            <p>
+                If I could give you one thing
+                in life, it would be the ability
+                to see yourself through the eyes
+                of someone who truly appreciates you.
+            </p>
+
+            <p>
+                Never forget how wonderful
+                you are. 🌹
+            </p>
+
+        </div>
+
+        <button onclick="showPage(3)">
+            ← Back
+        </button>
+
+        <button onclick="showPage(5)">
+            One Last Surprise →
+        </button>
+
+        <div class="page-number">04 / 05</div>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 5: FINAL LETTER -->
+
+<section class="screen" id="page5">
+
+    <div class="card">
+
+        <div style="font-size:65px">💌</div>
+
+        <h2>A Letter For You</h2>
+
+        <p>Dear Nishi,</p>
+
+        <p>
+            On your special day, I hope you
+            receive all the happiness, love
+            and warmth that you deserve.
+        </p>
+
+        <p>
+            May this new chapter of your life
+            bring beautiful memories,
+            endless smiles and countless
+            reasons to celebrate.
+        </p>
+
+        <p>
+            Keep smiling, keep dreaming,
+            and always stay the wonderful
+            person you are.
+        </p>
+
+        <h2>Happy Birthday, Nishi! ❤️</h2>
+
+        <p>
+            With warm wishes,<br>
+            <i>Ajeet</i>
+        </p>
+
+        <button onclick="celebrate()">
+            Celebrate Again 🎉
+        </button>
+
+        <button onclick="showPage(1)">
+            Start Again ↻
+        </button>
+
+        <div class="page-number">05 / 05</div>
+
+    </div>
+
+</section>
+
 
 <script>
-function openSurprise() {
-    document.getElementById("surprise")
-        .classList.remove("hidden");
 
-    celebrate();
+/* PAGE NAVIGATION */
 
-    document.getElementById("surprise")
-        .scrollIntoView({behavior: "smooth"});
-}
+function showPage(number) {
 
-function blowCandles() {
-    document.getElementById("cake").textContent = "🍰";
+    document.querySelectorAll(".screen")
+        .forEach(screen => {
+            screen.classList.remove("active");
+        });
 
-    document.getElementById("cakeMessage").textContent =
-        "May all your wishes come true! ❤️";
+    document.getElementById("page" + number)
+        .classList.add("active");
 
-    celebrate();
-}
+    window.scrollTo(0, 0);
 
-function openGift() {
-    document.getElementById("gift")
-        .classList.remove("hidden");
-
-    celebrate();
-}
-
-function celebrate() {
-    const colors = [
-        "#ff6699", "#ffd700", "#ffffff",
-        "#ff99cc", "#a78bfa"
-    ];
-
-    for (let i = 0; i < 100; i++) {
-        const piece = document.createElement("div");
-        piece.className = "confetti";
-        piece.style.left = Math.random() * 100 + "vw";
-        piece.style.background =
-            colors[Math.floor(Math.random() * colors.length)];
-        piece.style.animationDelay = Math.random() + "s";
-
-        document.body.appendChild(piece);
-
-        setTimeout(() => piece.remove(), 4500);
+    if (number === 2 || number === 5) {
+        celebrate();
     }
 }
 
-setInterval(() => {
+
+/* CAKE INTERACTION */
+
+function cutCake() {
+
+    document.getElementById("cake")
+        .textContent = "🍰";
+
+    document.getElementById("cakeMessage")
+        .textContent =
+        "May every wish of yours come true! ❤️";
+
+    celebrate();
+}
+
+
+/* GIFT INTERACTION */
+
+function openGift() {
+
+    document.getElementById("giftBox")
+        .textContent = "💝";
+
+    document.getElementById("giftInstruction")
+        .classList.add("hidden");
+
+    document.getElementById("giftMessage")
+        .classList.remove("hidden");
+
+    celebrate();
+}
+
+
+/* CONFETTI CELEBRATION */
+
+function celebrate() {
+
+    const colors = [
+        "#ffd700",
+        "#ff1744",
+        "#ff6699",
+        "#fff5e6",
+        "#ffb84d",
+        "#b90036"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const confetti =
+            document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.style.left =
+            Math.random() * 100 + "vw";
+
+        confetti.style.background =
+            colors[Math.floor(
+                Math.random() * colors.length
+            )];
+
+        confetti.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 6000);
+    }
+}
+
+
+/* CREATE FLOATING HEARTS */
+
+function createHeart() {
+
     const heart = document.createElement("div");
 
+    const hearts = ["❤️", "💕", "♥", "💖"];
+
     heart.className = "heart";
-    heart.textContent = "❤️";
-    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.textContent =
+        hearts[Math.floor(
+            Math.random() * hearts.length
+        )];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
     heart.style.fontSize =
-        (Math.random() * 20 + 10) + "px";
+        (Math.random() * 20 + 12) + "px";
 
     document.body.appendChild(heart);
 
-    setTimeout(() => heart.remove(), 7000);
-}, 500);
+    setTimeout(() => heart.remove(), 9000);
+}
+
+
+/* CREATE FALLING ROSE PETALS */
+
+function createPetal() {
+
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+
+    petal.style.left =
+        Math.random() * 100 + "vw";
+
+    petal.style.animationDuration =
+        (Math.random() * 5 + 7) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 13000);
+}
+
+
+/* CREATE GOLDEN SPARKLES */
+
+function createSparkle() {
+
+    const sparkle =
+        document.createElement("div");
+
+    sparkle.className = "sparkle";
+
+    sparkle.style.left =
+        Math.random() * 100 + "vw";
+
+    sparkle.style.top =
+        Math.random() * 100 + "vh";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 3000);
+}
+
+
+/* START BACKGROUND ANIMATIONS */
+
+if (!window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches) {
+
+    setInterval(createHeart, 800);
+    setInterval(createPetal, 600);
+    setInterval(createSparkle, 350);
+
+}
+
 </script>
 
 </body>
