@@ -23,6 +23,7 @@ body {
     color: #fff5e6;
     text-align: center;
     overflow-x: hidden;
+    isolation: isolate;
 }
 
 /* ROYAL ROMANCE BACKGROUND */
@@ -37,8 +38,9 @@ body::before {
             rgba(25, 0, 10, 0.40)
         ),
         url("background.png.png");
+
     background-size: cover;
-    background-position: center;
+    background-position: center top;
     background-repeat: no-repeat;
     z-index: -2;
 }
@@ -49,7 +51,7 @@ body::before {
     display: none;
     min-height: 100vh;
     min-height: 100dvh;
-    padding: 40px 20px;
+    padding: 30px 20px;
     align-items: center;
     justify-content: center;
     flex-direction: column;
@@ -73,11 +75,12 @@ body::before {
     }
 }
 
-/* GOLDEN TEXT */
+/* GOLDEN BIRTHDAY TEXT */
 
 h1 {
-    font-size: clamp(42px, 8vw, 85px);
-    margin: 15px 0;
+    font-size: clamp(32px, 5vw, 60px);
+    margin: 10px 0;
+    line-height: 1.15;
     color: #ffdf9c;
     text-shadow:
         0 0 10px #8b1538,
@@ -86,21 +89,21 @@ h1 {
 }
 
 h2 {
-    font-size: clamp(28px, 5vw, 42px);
+    font-size: clamp(26px, 5vw, 40px);
     color: #ffdf9c;
     text-shadow: 0 2px 8px #000;
 }
 
 p {
-    font-size: clamp(17px, 3vw, 21px);
-    line-height: 1.8;
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.6;
     text-shadow: 0 2px 5px #000;
 }
 
 .date {
     color: #ffdf9c;
-    letter-spacing: 5px;
-    font-size: 15px;
+    letter-spacing: 4px;
+    font-size: 14px;
     text-shadow: 0 2px 6px #000;
 }
 
@@ -120,31 +123,44 @@ p {
         0 15px 40px rgba(0, 0, 0, 0.35);
 }
 
-/* WELCOME SCREEN */
+/* WELCOME SCREEN - FACE VISIBILITY */
+
+#page1 {
+    justify-content: flex-end;
+    padding-top: 42vh;
+    padding-bottom: 20px;
+}
 
 .welcome {
-    max-width: 750px;
-    padding: 25px;
+    width: 100%;
+    max-width: 650px;
+    padding: 10px 20px;
     margin-top: auto;
-    margin-bottom: 15px;
+    margin-bottom: 0;
+}
+
+.welcome p {
+    margin: 10px 0;
 }
 
 /* GOLDEN BUTTONS */
 
 button {
-    padding: 15px 30px;
-    margin: 12px 5px;
+    padding: 14px 28px;
+    margin: 10px 5px;
     border: 1px solid #ffe1a6;
     border-radius: 50px;
+
     background: linear-gradient(
         135deg,
         #fff0bd,
         #d4a04e,
         #ffe2a3
     );
+
     color: #450c20;
     font-family: Georgia, serif;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
     box-shadow: 0 0 20px #ffd70044;
@@ -192,9 +208,11 @@ button:active {
     top: -40px;
     width: 15px;
     height: 22px;
+
     background: linear-gradient(
         135deg, #ff3459, #79001c
     );
+
     border-radius: 80% 15% 70% 30%;
     pointer-events: none;
     z-index: 1;
@@ -303,9 +321,9 @@ button:active {
 
 .page-number {
     color: #ffdf9c;
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 3px;
-    margin-top: 20px;
+    margin-top: 10px;
 }
 
 /* MOBILE DESIGN */
@@ -313,16 +331,31 @@ button:active {
 @media (max-width: 600px) {
 
     body::before {
-        background-position: 52% center;
+        background-position: 52% top;
+        background-size: cover;
     }
 
     .screen {
         padding: 25px 15px;
     }
 
+    #page1 {
+        padding-top: 45vh;
+        padding-bottom: 15px;
+    }
+
     .welcome {
-        padding: 15px;
-        margin-bottom: 20px;
+        padding: 10px;
+        margin-bottom: 0;
+    }
+
+    .welcome h1 {
+        font-size: 36px;
+    }
+
+    .welcome p {
+        font-size: 16px;
+        line-height: 1.5;
     }
 
     .card {
@@ -336,7 +369,7 @@ button:active {
 
     button {
         font-size: 15px;
-        padding: 14px 23px;
+        padding: 13px 23px;
     }
 
     .cake, .gift {
@@ -402,9 +435,7 @@ button:active {
 
         <h2>For Someone Special</h2>
 
-        <p>
-            Dear Nishi,
-        </p>
+        <p>Dear Nishi,</p>
 
         <p>
             Today is not just another day.
@@ -447,7 +478,8 @@ button:active {
 
         <h2>Make A Birthday Wish</h2>
 
-        <button class="cake" id="cake"
+        <button class="cake"
+                id="cake"
                 onclick="cutCake()"
                 aria-label="Cut birthday cake"
                 style="background:none;border:0;box-shadow:none">
@@ -638,6 +670,12 @@ function openGift() {
 
 function celebrate() {
 
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) {
+        return;
+    }
+
     const colors = [
         "#ffd700",
         "#ff1744",
@@ -674,7 +712,7 @@ function celebrate() {
 }
 
 
-/* CREATE FLOATING HEARTS */
+/* FLOATING HEARTS */
 
 function createHeart() {
 
@@ -701,7 +739,7 @@ function createHeart() {
 }
 
 
-/* CREATE FALLING ROSE PETALS */
+/* FALLING ROSE PETALS */
 
 function createPetal() {
 
@@ -721,7 +759,7 @@ function createPetal() {
 }
 
 
-/* CREATE GOLDEN SPARKLES */
+/* GOLDEN SPARKLES */
 
 function createSparkle() {
 
